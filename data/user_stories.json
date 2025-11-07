@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "US-001",
+    "title": "User Registration",
+    "description": "As a new user, I want to register an account so that I can access the system",
+    "acceptance_criteria": [
+      "User can enter email, username, and password",
+      "System validates email format and password strength",
+      "User receives confirmation email after registration",
+      "Account is created in the database"
+    ],
+    "epic/module": "Authentication",
+    "priority": "High"
+  },
+  {
+    "id": "US-002",
+    "title": "User Login",
+    "description": "As a registered user, I want to log in to my account so that I can access my dashboard",
+    "acceptance_criteria": [
+      "User can enter username and password",
+      "System validates credentials",
+      "User is redirected to dashboard on success",
+      "Error message displayed for invalid credentials"
+    ],
+    "epic/module": "Authentication",
+    "priority": "High"
+  },
+  {
+    "id": "US-003",
+    "title": "Password Reset",
+    "description": "As a user, I want to reset my password if I forget it so that I can regain access to my account",
+    "acceptance_criteria": [
+      "User can request password reset via email",
+      "System sends reset link to registered email",
+      "Link expires after 24 hours",
+      "User can set new password using the link"
+    ],
+    "epic/module": "Authentication",
+    "priority": "High"
+  },
+  {
+    "id": "US-004",
+    "title": "User Profile Management",
+    "description": "As a user, I want to update my profile information so that my details are current",
+    "acceptance_criteria": [
+      "User can edit name, email, and phone number",
+      "Changes are saved to the database",
+      "User receives confirmation of updates",
+      "Email changes require verification"
+    ],
+    "epic/module": "User Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-005",
+    "title": "Dashboard Overview",
+    "description": "As a user, I want to see an overview of my activities on the dashboard so that I can track my progress",
+    "acceptance_criteria": [
+      "Dashboard displays recent activities",
+      "User can see statistics and metrics",
+      "Data is updated in real-time",
+      "Dashboard is responsive on all devices"
+    ],
+    "epic/module": "Dashboard",
+    "priority": "High"
+  },
+  {
+    "id": "US-006",
+    "title": "Create Project",
+    "description": "As a project manager, I want to create a new project so that I can organize my work",
+    "acceptance_criteria": [
+      "User can enter project name and description",
+      "User can set project start and end dates",
+      "Project is saved with unique identifier",
+      "User is redirected to project page"
+    ],
+    "epic/module": "Project Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-007",
+    "title": "Edit Project Details",
+    "description": "As a project manager, I want to edit project details so that I can keep information up to date",
+    "acceptance_criteria": [
+      "User can modify project name and description",
+      "Changes are saved immediately",
+      "System tracks edit history",
+      "Other team members see updates"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-008",
+    "title": "Delete Project",
+    "description": "As a project manager, I want to delete a project so that I can remove completed or cancelled projects",
+    "acceptance_criteria": [
+      "User receives confirmation before deletion",
+      "All associated data is archived",
+      "Project is removed from active list",
+      "Action is logged for audit"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-009",
+    "title": "Invite Team Members",
+    "description": "As a project manager, I want to invite team members to my project so that we can collaborate",
+    "acceptance_criteria": [
+      "User can enter email addresses of team members",
+      "Invitation emails are sent automatically",
+      "Recipients can accept or decline invitations",
+      "Accepted members are added to project"
+    ],
+    "epic/module": "Team Collaboration",
+    "priority": "High"
+  },
+  {
+    "id": "US-010",
+    "title": "Assign Tasks to Team Members",
+    "description": "As a project manager, I want to assign tasks to team members so that work is distributed effectively",
+    "acceptance_criteria": [
+      "User can select team member from dropdown",
+      "Task assignment is saved and notified",
+      "Assignee receives email notification",
+      "Assignment is visible in task details"
+    ],
+    "epic/module": "Task Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-011",
+    "title": "Create Task",
+    "description": "As a team member, I want to create a new task so that I can track my work items",
+    "acceptance_criteria": [
+      "User can enter task title and description",
+      "User can set priority and due date",
+      "Task is saved with unique identifier",
+      "Task appears in task list"
+    ],
+    "epic/module": "Task Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-012",
+    "title": "Update Task Status",
+    "description": "As a team member, I want to update task status so that others know the progress",
+    "acceptance_criteria": [
+      "User can change status (To Do, In Progress, Done)",
+      "Status change is reflected immediately",
+      "Team members are notified of status change",
+      "Change is logged with timestamp"
+    ],
+    "epic/module": "Task Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-013",
+    "title": "Add Task Comments",
+    "description": "As a team member, I want to comment on tasks so that I can communicate with others",
+    "acceptance_criteria": [
+      "User can add text comments to tasks",
+      "Comments are timestamped and attributed",
+      "Other team members receive notifications",
+      "Comments are displayed chronologically"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-014",
+    "title": "Attach Files to Tasks",
+    "description": "As a team member, I want to attach files to tasks so that I can share relevant documents",
+    "acceptance_criteria": [
+      "User can upload files up to 10MB",
+      "Supported formats include PDF, DOC, JPG, PNG",
+      "Files are linked to specific tasks",
+      "Team members can download attachments"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-015",
+    "title": "Set Task Priority",
+    "description": "As a project manager, I want to set task priorities so that the team knows what to focus on",
+    "acceptance_criteria": [
+      "User can select priority level (High, Medium, Low)",
+      "Priority is visually indicated in task list",
+      "Tasks can be sorted by priority",
+      "Priority changes are logged"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-016",
+    "title": "Filter Tasks by Status",
+    "description": "As a user, I want to filter tasks by status so that I can focus on specific work items",
+    "acceptance_criteria": [
+      "User can select one or multiple status filters",
+      "Task list updates based on selected filters",
+      "Filters persist across sessions",
+      "Clear filter option is available"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-017",
+    "title": "Search Tasks",
+    "description": "As a user, I want to search for tasks so that I can quickly find specific items",
+    "acceptance_criteria": [
+      "User can enter search keywords",
+      "Search looks through task titles and descriptions",
+      "Results are displayed in real-time",
+      "Search is case-insensitive"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-018",
+    "title": "Create Sprint",
+    "description": "As a scrum master, I want to create a sprint so that I can plan work iterations",
+    "acceptance_criteria": [
+      "User can set sprint name and duration",
+      "Sprint has start and end dates",
+      "Sprint is associated with a project",
+      "Sprint appears in sprint backlog"
+    ],
+    "epic/module": "Agile Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-019",
+    "title": "Add Tasks to Sprint",
+    "description": "As a scrum master, I want to add tasks to a sprint so that work is planned for the iteration",
+    "acceptance_criteria": [
+      "User can drag and drop tasks into sprint",
+      "Tasks are associated with sprint",
+      "Sprint capacity is calculated",
+      "Team members see sprint tasks"
+    ],
+    "epic/module": "Agile Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-020",
+    "title": "View Sprint Board",
+    "description": "As a team member, I want to view the sprint board so that I can see the current work status",
+    "acceptance_criteria": [
+      "Board displays tasks in columns (To Do, In Progress, Done)",
+      "Tasks can be moved between columns",
+      "Board updates in real-time",
+      "Board is accessible to all team members"
+    ],
+    "epic/module": "Agile Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-021",
+    "title": "Generate Sprint Report",
+    "description": "As a scrum master, I want to generate sprint reports so that I can analyze team performance",
+    "acceptance_criteria": [
+      "Report includes velocity and burndown chart",
+      "Report shows completed vs planned tasks",
+      "Report can be exported to PDF",
+      "Report is generated at sprint end"
+    ],
+    "epic/module": "Reporting",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-022",
+    "title": "Track Time on Tasks",
+    "description": "As a team member, I want to track time spent on tasks so that work hours are recorded",
+    "acceptance_criteria": [
+      "User can start and stop timer for tasks",
+      "Time is logged with task association",
+      "User can manually add time entries",
+      "Total time is displayed on task"
+    ],
+    "epic/module": "Time Tracking",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-023",
+    "title": "View Time Reports",
+    "description": "As a manager, I want to view time reports so that I can track team productivity",
+    "acceptance_criteria": [
+      "Report shows time spent by team member",
+      "Report can be filtered by date range",
+      "Report includes task breakdown",
+      "Report can be exported to CSV"
+    ],
+    "epic/module": "Reporting",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-024",
+    "title": "Set Up Notifications",
+    "description": "As a user, I want to configure notification preferences so that I receive relevant updates",
+    "acceptance_criteria": [
+      "User can enable/disable email notifications",
+      "User can choose notification types",
+      "Preferences are saved per user",
+      "User receives test notification"
+    ],
+    "epic/module": "Notifications",
+    "priority": "Low"
+  },
+  {
+    "id": "US-025",
+    "title": "Receive Task Assignment Notifications",
+    "description": "As a team member, I want to be notified when tasks are assigned to me so that I know about new work",
+    "acceptance_criteria": [
+      "Notification is sent immediately upon assignment",
+      "Notification includes task details",
+      "User can click link to view task",
+      "Notification appears in notification center"
+    ],
+    "epic/module": "Notifications",
+    "priority": "High"
+  },
+  {
+    "id": "US-026",
+    "title": "Create Calendar Event",
+    "description": "As a user, I want to create calendar events so that I can schedule meetings and deadlines",
+    "acceptance_criteria": [
+      "User can enter event title and description",
+      "User can set date and time",
+      "Event can be linked to tasks or projects",
+      "Event appears in calendar view"
+    ],
+    "epic/module": "Calendar",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-027",
+    "title": "View Team Calendar",
+    "description": "As a team member, I want to view the team calendar so that I can see everyone's availability",
+    "acceptance_criteria": [
+      "Calendar displays all team events",
+      "User can filter by team member",
+      "Calendar supports month, week, and day views",
+      "Events are color-coded by type"
+    ],
+    "epic/module": "Calendar",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-028",
+    "title": "Integrate with Google Calendar",
+    "description": "As a user, I want to sync with Google Calendar so that events are consistent across platforms",
+    "acceptance_criteria": [
+      "User can authenticate with Google account",
+      "Events sync bidirectionally",
+      "Sync happens automatically",
+      "User can disconnect integration"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Low"
+  },
+  {
+    "id": "US-029",
+    "title": "Export Project Data",
+    "description": "As a project manager, I want to export project data so that I can use it in other tools",
+    "acceptance_criteria": [
+      "User can export to CSV or JSON format",
+      "Export includes all project and task data",
+      "Export is downloaded as a file",
+      "Export completes within 30 seconds"
+    ],
+    "epic/module": "Data Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-030",
+    "title": "Import Tasks from CSV",
+    "description": "As a project manager, I want to import tasks from CSV so that I can bulk-add tasks",
+    "acceptance_criteria": [
+      "User can upload CSV file with task data",
+      "System validates CSV format",
+      "Tasks are created from valid rows",
+      "User receives summary of import results"
+    ],
+    "epic/module": "Data Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-031",
+    "title": "Create Task Template",
+    "description": "As a project manager, I want to create task templates so that I can reuse common task structures",
+    "acceptance_criteria": [
+      "User can define template with fields",
+      "Template can be saved with a name",
+      "Templates are listed in template library",
+      "User can create tasks from templates"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-032",
+    "title": "Set Task Dependencies",
+    "description": "As a project manager, I want to set task dependencies so that I can manage task sequences",
+    "acceptance_criteria": [
+      "User can link tasks as dependencies",
+      "System prevents circular dependencies",
+      "Dependent tasks show linked tasks",
+      "Gantt chart reflects dependencies"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-033",
+    "title": "View Gantt Chart",
+    "description": "As a project manager, I want to view a Gantt chart so that I can visualize project timeline",
+    "acceptance_criteria": [
+      "Chart displays tasks on timeline",
+      "Tasks show start and end dates",
+      "Dependencies are visualized",
+      "Chart is interactive and zoomable"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-034",
+    "title": "Create Milestone",
+    "description": "As a project manager, I want to create milestones so that I can track major project goals",
+    "acceptance_criteria": [
+      "User can set milestone name and target date",
+      "Milestone is associated with project",
+      "Milestones appear on timeline",
+      "Team is notified of new milestones"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-035",
+    "title": "Archive Completed Projects",
+    "description": "As a project manager, I want to archive completed projects so that they don't clutter my workspace",
+    "acceptance_criteria": [
+      "User can mark project as archived",
+      "Archived projects are hidden from main view",
+      "Archived projects can be viewed separately",
+      "Projects can be unarchived if needed"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-036",
+    "title": "Role-Based Access Control",
+    "description": "As an administrator, I want to set role-based permissions so that users have appropriate access",
+    "acceptance_criteria": [
+      "Admin can define roles (Admin, Manager, Member)",
+      "Each role has specific permissions",
+      "Users are assigned roles",
+      "System enforces permission checks"
+    ],
+    "epic/module": "Security",
+    "priority": "High"
+  },
+  {
+    "id": "US-037",
+    "title": "Two-Factor Authentication",
+    "description": "As a user, I want to enable two-factor authentication so that my account is more secure",
+    "acceptance_criteria": [
+      "User can enable 2FA in settings",
+      "System supports authenticator apps",
+      "Backup codes are provided",
+      "2FA is required at login when enabled"
+    ],
+    "epic/module": "Security",
+    "priority": "High"
+  },
+  {
+    "id": "US-038",
+    "title": "Audit Log",
+    "description": "As an administrator, I want to view audit logs so that I can track system activity",
+    "acceptance_criteria": [
+      "Log captures user actions and changes",
+      "Log includes timestamp and user details",
+      "Log can be filtered and searched",
+      "Log is exportable for compliance"
+    ],
+    "epic/module": "Security",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-039",
+    "title": "API Access",
+    "description": "As a developer, I want API access so that I can integrate with external systems",
+    "acceptance_criteria": [
+      "User can generate API keys",
+      "API documentation is available",
+      "API supports CRUD operations",
+      "API uses authentication tokens"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-040",
+    "title": "Webhook Configuration",
+    "description": "As a developer, I want to configure webhooks so that I can receive real-time event notifications",
+    "acceptance_criteria": [
+      "User can set webhook URL",
+      "User can select event types",
+      "System sends POST requests to URL",
+      "Webhook delivery is logged"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Low"
+  },
+  {
+    "id": "US-041",
+    "title": "Dark Mode",
+    "description": "As a user, I want to enable dark mode so that the interface is easier on my eyes",
+    "acceptance_criteria": [
+      "User can toggle dark mode in settings",
+      "All pages support dark theme",
+      "Theme preference is saved",
+      "Theme changes apply immediately"
+    ],
+    "epic/module": "UI/UX",
+    "priority": "Low"
+  },
+  {
+    "id": "US-042",
+    "title": "Mobile Responsive Design",
+    "description": "As a user, I want the application to work on mobile devices so that I can access it anywhere",
+    "acceptance_criteria": [
+      "All pages are responsive",
+      "Touch gestures are supported",
+      "Mobile menu is accessible",
+      "Performance is optimized for mobile"
+    ],
+    "epic/module": "UI/UX",
+    "priority": "High"
+  },
+  {
+    "id": "US-043",
+    "title": "Keyboard Shortcuts",
+    "description": "As a power user, I want keyboard shortcuts so that I can navigate more efficiently",
+    "acceptance_criteria": [
+      "Common actions have shortcuts (Ctrl+N for new task)",
+      "Shortcuts are documented in help",
+      "Shortcuts work across all pages",
+      "User can view shortcut list with Ctrl+?"
+    ],
+    "epic/module": "UI/UX",
+    "priority": "Low"
+  },
+  {
+    "id": "US-044",
+    "title": "Bulk Task Operations",
+    "description": "As a project manager, I want to perform bulk operations on tasks so that I can manage tasks efficiently",
+    "acceptance_criteria": [
+      "User can select multiple tasks",
+      "User can bulk update status or assignee",
+      "User can bulk delete tasks",
+      "Confirmation is required for destructive actions"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-045",
+    "title": "Task Subtasks",
+    "description": "As a team member, I want to create subtasks so that I can break down large tasks",
+    "acceptance_criteria": [
+      "User can add subtasks to a task",
+      "Subtasks have their own status",
+      "Parent task shows subtask progress",
+      "Subtasks can be assigned independently"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-046",
+    "title": "Task Labels",
+    "description": "As a user, I want to add labels to tasks so that I can categorize them",
+    "acceptance_criteria": [
+      "User can create custom labels",
+      "Labels have name and color",
+      "Multiple labels can be added to tasks",
+      "Tasks can be filtered by labels"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-047",
+    "title": "Recurring Tasks",
+    "description": "As a user, I want to create recurring tasks so that regular work is automated",
+    "acceptance_criteria": [
+      "User can set recurrence pattern (daily, weekly, monthly)",
+      "New task is created automatically",
+      "User can modify or skip occurrences",
+      "Recurrence can be ended"
+    ],
+    "epic/module": "Task Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-048",
+    "title": "Task Reminders",
+    "description": "As a user, I want to set reminders for tasks so that I don't forget important deadlines",
+    "acceptance_criteria": [
+      "User can set reminder date and time",
+      "Reminder notification is sent at specified time",
+      "User can snooze reminders",
+      "Multiple reminders per task are supported"
+    ],
+    "epic/module": "Notifications",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-049",
+    "title": "Team Chat",
+    "description": "As a team member, I want to chat with my team so that we can communicate quickly",
+    "acceptance_criteria": [
+      "User can send text messages to team",
+      "Messages are delivered in real-time",
+      "Chat history is preserved",
+      "User can see who is online"
+    ],
+    "epic/module": "Team Collaboration",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-050",
+    "title": "Video Conferencing",
+    "description": "As a team member, I want to start video calls so that we can have face-to-face meetings",
+    "acceptance_criteria": [
+      "User can initiate video call",
+      "Multiple participants can join",
+      "Screen sharing is supported",
+      "Call quality is stable"
+    ],
+    "epic/module": "Team Collaboration",
+    "priority": "Low"
+  },
+  {
+    "id": "US-051",
+    "title": "Document Management",
+    "description": "As a team member, I want to manage documents so that team resources are organized",
+    "acceptance_criteria": [
+      "User can upload documents",
+      "Documents are organized in folders",
+      "User can search documents",
+      "Version history is maintained"
+    ],
+    "epic/module": "Document Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-052",
+    "title": "Document Permissions",
+    "description": "As a project manager, I want to set document permissions so that sensitive files are protected",
+    "acceptance_criteria": [
+      "User can set read/write permissions",
+      "Permissions apply to individuals or groups",
+      "Unauthorized access is blocked",
+      "Permission changes are logged"
+    ],
+    "epic/module": "Document Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-053",
+    "title": "Document Preview",
+    "description": "As a user, I want to preview documents so that I can view them without downloading",
+    "acceptance_criteria": [
+      "Preview supports common formats (PDF, DOC, images)",
+      "Preview loads quickly",
+      "User can download from preview",
+      "Preview is responsive"
+    ],
+    "epic/module": "Document Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-054",
+    "title": "Customizable Dashboard Widgets",
+    "description": "As a user, I want to customize my dashboard so that I see relevant information",
+    "acceptance_criteria": [
+      "User can add or remove widgets",
+      "Widgets can be rearranged",
+      "Widget settings are saved per user",
+      "Dashboard loads quickly"
+    ],
+    "epic/module": "Dashboard",
+    "priority": "Low"
+  },
+  {
+    "id": "US-055",
+    "title": "Activity Feed",
+    "description": "As a user, I want to see an activity feed so that I can stay updated on team activities",
+    "acceptance_criteria": [
+      "Feed shows recent team activities",
+      "Activities are timestamped",
+      "User can filter by activity type",
+      "Feed updates automatically"
+    ],
+    "epic/module": "Dashboard",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-056",
+    "title": "Custom Reports",
+    "description": "As a manager, I want to create custom reports so that I can analyze specific metrics",
+    "acceptance_criteria": [
+      "User can select data fields for report",
+      "User can apply filters and grouping",
+      "Report can be saved and reused",
+      "Report can be exported"
+    ],
+    "epic/module": "Reporting",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-057",
+    "title": "Dashboard Analytics",
+    "description": "As a manager, I want to view analytics so that I can make data-driven decisions",
+    "acceptance_criteria": [
+      "Analytics show key performance indicators",
+      "Charts and graphs visualize data",
+      "Data can be filtered by date range",
+      "Analytics update in real-time"
+    ],
+    "epic/module": "Reporting",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-058",
+    "title": "Email Integration",
+    "description": "As a user, I want to create tasks from emails so that I can manage work from my inbox",
+    "acceptance_criteria": [
+      "User can forward emails to create tasks",
+      "Email subject becomes task title",
+      "Email body becomes task description",
+      "Attachments are linked to task"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Low"
+  },
+  {
+    "id": "US-059",
+    "title": "Slack Integration",
+    "description": "As a team member, I want to integrate with Slack so that I receive notifications in Slack",
+    "acceptance_criteria": [
+      "User can connect Slack workspace",
+      "Notifications are posted to Slack channels",
+      "User can interact with tasks from Slack",
+      "Integration can be disconnected"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-060",
+    "title": "GitHub Integration",
+    "description": "As a developer, I want to integrate with GitHub so that commits are linked to tasks",
+    "acceptance_criteria": [
+      "User can connect GitHub repository",
+      "Commits mentioning task ID are linked",
+      "Task shows related commits",
+      "PR status is displayed on task"
+    ],
+    "epic/module": "Integrations",
+    "priority": "Low"
+  },
+  {
+    "id": "US-061",
+    "title": "Budget Tracking",
+    "description": "As a project manager, I want to track project budget so that costs are controlled",
+    "acceptance_criteria": [
+      "User can set project budget",
+      "Expenses can be recorded",
+      "Current spend vs budget is displayed",
+      "Alerts are sent when budget threshold is reached"
+    ],
+    "epic/module": "Financial Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-062",
+    "title": "Invoice Generation",
+    "description": "As a freelancer, I want to generate invoices so that I can bill clients",
+    "acceptance_criteria": [
+      "User can create invoice with line items",
+      "Invoice includes client and payment details",
+      "Invoice can be exported to PDF",
+      "Invoice is saved for records"
+    ],
+    "epic/module": "Financial Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-063",
+    "title": "Resource Allocation",
+    "description": "As a manager, I want to allocate resources so that team capacity is optimized",
+    "acceptance_criteria": [
+      "User can assign team members to projects",
+      "System shows capacity and availability",
+      "Overallocation is highlighted",
+      "Allocation can be adjusted"
+    ],
+    "epic/module": "Resource Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-064",
+    "title": "Leave Management",
+    "description": "As a team member, I want to request leave so that my absence is recorded",
+    "acceptance_criteria": [
+      "User can submit leave request",
+      "Manager receives notification",
+      "Manager can approve or reject",
+      "Approved leave is shown on calendar"
+    ],
+    "epic/module": "Resource Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-065",
+    "title": "Workload Visualization",
+    "description": "As a manager, I want to visualize team workload so that I can balance assignments",
+    "acceptance_criteria": [
+      "Chart shows tasks per team member",
+      "Workload is color-coded by intensity",
+      "User can drill down into individual workloads",
+      "Data updates when tasks change"
+    ],
+    "epic/module": "Resource Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-066",
+    "title": "Knowledge Base",
+    "description": "As a team member, I want to access a knowledge base so that I can find answers to common questions",
+    "acceptance_criteria": [
+      "Knowledge base has searchable articles",
+      "Articles are organized by category",
+      "User can bookmark articles",
+      "Articles support rich formatting"
+    ],
+    "epic/module": "Knowledge Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-067",
+    "title": "Wiki Pages",
+    "description": "As a team member, I want to create wiki pages so that team knowledge is documented",
+    "acceptance_criteria": [
+      "User can create and edit wiki pages",
+      "Pages support markdown formatting",
+      "Pages can link to other pages",
+      "Version history is maintained"
+    ],
+    "epic/module": "Knowledge Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-068",
+    "title": "Client Portal",
+    "description": "As a client, I want to access a portal so that I can view project progress",
+    "acceptance_criteria": [
+      "Client can log in to portal",
+      "Client sees assigned projects",
+      "Client can view tasks and milestones",
+      "Client cannot modify project data"
+    ],
+    "epic/module": "Client Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-069",
+    "title": "Client Feedback",
+    "description": "As a client, I want to provide feedback so that the team knows my requirements",
+    "acceptance_criteria": [
+      "Client can submit feedback on deliverables",
+      "Feedback is linked to tasks",
+      "Team receives notifications",
+      "Feedback history is viewable"
+    ],
+    "epic/module": "Client Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-070",
+    "title": "Risk Management",
+    "description": "As a project manager, I want to track project risks so that issues can be mitigated",
+    "acceptance_criteria": [
+      "User can log risks with description",
+      "Risks have probability and impact ratings",
+      "Mitigation plans can be documented",
+      "Risks are displayed on dashboard"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-071",
+    "title": "Issue Tracking",
+    "description": "As a developer, I want to track issues so that bugs are documented and resolved",
+    "acceptance_criteria": [
+      "User can create issues with severity",
+      "Issues can be assigned to team members",
+      "Issue status can be tracked",
+      "Issues can be linked to tasks"
+    ],
+    "epic/module": "Quality Assurance",
+    "priority": "High"
+  },
+  {
+    "id": "US-072",
+    "title": "Test Case Management",
+    "description": "As a QA engineer, I want to manage test cases so that testing is organized",
+    "acceptance_criteria": [
+      "User can create test cases",
+      "Test cases have steps and expected results",
+      "Test cases can be organized in suites",
+      "Test execution results are recorded"
+    ],
+    "epic/module": "Quality Assurance",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-073",
+    "title": "Automated Testing Integration",
+    "description": "As a developer, I want to integrate automated tests so that quality is maintained",
+    "acceptance_criteria": [
+      "System can trigger test runs",
+      "Test results are displayed",
+      "Failed tests are highlighted",
+      "Integration with CI/CD pipelines"
+    ],
+    "epic/module": "Quality Assurance",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-074",
+    "title": "Performance Monitoring",
+    "description": "As an administrator, I want to monitor system performance so that issues are detected early",
+    "acceptance_criteria": [
+      "Dashboard shows system metrics",
+      "Alerts are sent for anomalies",
+      "Historical data is available",
+      "Performance trends are visualized"
+    ],
+    "epic/module": "System Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-075",
+    "title": "Backup and Restore",
+    "description": "As an administrator, I want to backup data so that it can be restored if needed",
+    "acceptance_criteria": [
+      "Automated backups run daily",
+      "Backups are stored securely",
+      "Admin can trigger manual backup",
+      "System can restore from backup"
+    ],
+    "epic/module": "System Management",
+    "priority": "High"
+  },
+  {
+    "id": "US-076",
+    "title": "User Activity Monitoring",
+    "description": "As an administrator, I want to monitor user activity so that security is maintained",
+    "acceptance_criteria": [
+      "System logs user login and actions",
+      "Suspicious activity is flagged",
+      "Reports can be generated",
+      "Inactive users are identified"
+    ],
+    "epic/module": "Security",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-077",
+    "title": "Data Encryption",
+    "description": "As a security officer, I want data to be encrypted so that information is protected",
+    "acceptance_criteria": [
+      "Data is encrypted at rest",
+      "Data is encrypted in transit",
+      "Encryption meets compliance standards",
+      "Keys are managed securely"
+    ],
+    "epic/module": "Security",
+    "priority": "High"
+  },
+  {
+    "id": "US-078",
+    "title": "GDPR Compliance",
+    "description": "As a compliance officer, I want GDPR compliance features so that regulations are met",
+    "acceptance_criteria": [
+      "User data can be exported",
+      "User can request data deletion",
+      "Privacy policy is displayed",
+      "Consent is tracked"
+    ],
+    "epic/module": "Compliance",
+    "priority": "High"
+  },
+  {
+    "id": "US-079",
+    "title": "Single Sign-On",
+    "description": "As an enterprise user, I want SSO so that I can access the system with corporate credentials",
+    "acceptance_criteria": [
+      "System supports SAML or OAuth",
+      "User can authenticate via identity provider",
+      "Session management is handled",
+      "Fallback to local authentication"
+    ],
+    "epic/module": "Authentication",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-080",
+    "title": "Multi-Language Support",
+    "description": "As an international user, I want to use the system in my language so that it's accessible",
+    "acceptance_criteria": [
+      "User can select language preference",
+      "All UI text is translated",
+      "Date and time formats are localized",
+      "Translations are accurate"
+    ],
+    "epic/module": "Localization",
+    "priority": "Low"
+  },
+  {
+    "id": "US-081",
+    "title": "Accessibility Features",
+    "description": "As a user with disabilities, I want accessibility features so that I can use the system",
+    "acceptance_criteria": [
+      "System meets WCAG 2.1 standards",
+      "Screen readers are supported",
+      "Keyboard navigation works throughout",
+      "Color contrast is sufficient"
+    ],
+    "epic/module": "Accessibility",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-082",
+    "title": "Onboarding Tutorial",
+    "description": "As a new user, I want an onboarding tutorial so that I can learn how to use the system",
+    "acceptance_criteria": [
+      "Tutorial appears on first login",
+      "Tutorial covers main features",
+      "User can skip or replay tutorial",
+      "Tutorial is interactive"
+    ],
+    "epic/module": "User Experience",
+    "priority": "Low"
+  },
+  {
+    "id": "US-083",
+    "title": "Contextual Help",
+    "description": "As a user, I want contextual help so that I can get assistance where I need it",
+    "acceptance_criteria": [
+      "Help icons appear next to features",
+      "Clicking shows relevant help text",
+      "Help links to documentation",
+      "Help is searchable"
+    ],
+    "epic/module": "User Experience",
+    "priority": "Low"
+  },
+  {
+    "id": "US-084",
+    "title": "Feedback Mechanism",
+    "description": "As a user, I want to provide feedback so that I can suggest improvements",
+    "acceptance_criteria": [
+      "Feedback form is easily accessible",
+      "User can describe issue or suggestion",
+      "Screenshots can be attached",
+      "Confirmation is sent upon submission"
+    ],
+    "epic/module": "User Experience",
+    "priority": "Low"
+  },
+  {
+    "id": "US-085",
+    "title": "Template Library",
+    "description": "As a project manager, I want to access project templates so that I can start quickly",
+    "acceptance_criteria": [
+      "Library contains common project templates",
+      "User can preview templates",
+      "User can create project from template",
+      "Custom templates can be saved"
+    ],
+    "epic/module": "Project Management",
+    "priority": "Low"
+  },
+  {
+    "id": "US-086",
+    "title": "Portfolio Management",
+    "description": "As an executive, I want to view all projects in a portfolio so that I can oversee initiatives",
+    "acceptance_criteria": [
+      "Portfolio view shows all projects",
+      "Projects can be grouped by category",
+      "High-level metrics are displayed",
+      "User can drill down into projects"
+    ],
+    "epic/module": "Portfolio Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-087",
+    "title": "Custom Fields",
+    "description": "As an administrator, I want to create custom fields so that the system fits our needs",
+    "acceptance_criteria": [
+      "Admin can add fields to tasks or projects",
+      "Fields can be text, number, date, or dropdown",
+      "Custom fields appear in forms",
+      "Data is validated based on field type"
+    ],
+    "epic/module": "Customization",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-088",
+    "title": "Workflow Automation",
+    "description": "As a project manager, I want to automate workflows so that repetitive tasks are handled automatically",
+    "acceptance_criteria": [
+      "User can create automation rules",
+      "Triggers and actions are configurable",
+      "Automations run reliably",
+      "Automation history is logged"
+    ],
+    "epic/module": "Automation",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-089",
+    "title": "Email Digest",
+    "description": "As a user, I want to receive email digests so that I can stay informed without constant notifications",
+    "acceptance_criteria": [
+      "Digest includes recent activities",
+      "User can choose frequency (daily, weekly)",
+      "Digest is well-formatted",
+      "User can unsubscribe"
+    ],
+    "epic/module": "Notifications",
+    "priority": "Low"
+  },
+  {
+    "id": "US-090",
+    "title": "Mobile App",
+    "description": "As a user, I want a mobile app so that I can work on the go",
+    "acceptance_criteria": [
+      "App is available for iOS and Android",
+      "Core features are accessible",
+      "App syncs with web version",
+      "Push notifications work"
+    ],
+    "epic/module": "Mobile",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-091",
+    "title": "Offline Mode",
+    "description": "As a mobile user, I want offline mode so that I can work without internet",
+    "acceptance_criteria": [
+      "User can view cached data offline",
+      "Changes sync when online",
+      "User is notified of offline status",
+      "Conflicts are handled gracefully"
+    ],
+    "epic/module": "Mobile",
+    "priority": "Low"
+  },
+  {
+    "id": "US-092",
+    "title": "Voice Commands",
+    "description": "As a user, I want to use voice commands so that I can interact hands-free",
+    "acceptance_criteria": [
+      "User can create tasks via voice",
+      "System recognizes common commands",
+      "Voice input is transcribed accurately",
+      "Feature works on mobile and desktop"
+    ],
+    "epic/module": "Innovation",
+    "priority": "Low"
+  },
+  {
+    "id": "US-093",
+    "title": "AI Task Suggestions",
+    "description": "As a user, I want AI to suggest tasks so that planning is easier",
+    "acceptance_criteria": [
+      "AI analyzes project and suggests tasks",
+      "Suggestions are relevant and actionable",
+      "User can accept or reject suggestions",
+      "AI learns from user feedback"
+    ],
+    "epic/module": "Innovation",
+    "priority": "Low"
+  },
+  {
+    "id": "US-094",
+    "title": "Smart Scheduling",
+    "description": "As a project manager, I want smart scheduling so that tasks are optimally timed",
+    "acceptance_criteria": [
+      "System considers dependencies and resources",
+      "Schedule is generated automatically",
+      "User can manually adjust schedule",
+      "Changes propagate through schedule"
+    ],
+    "epic/module": "Innovation",
+    "priority": "Low"
+  },
+  {
+    "id": "US-095",
+    "title": "Predictive Analytics",
+    "description": "As a manager, I want predictive analytics so that I can anticipate project outcomes",
+    "acceptance_criteria": [
+      "System predicts completion dates",
+      "Risk factors are identified",
+      "Recommendations are provided",
+      "Predictions update with new data"
+    ],
+    "epic/module": "Analytics",
+    "priority": "Low"
+  },
+  {
+    "id": "US-096",
+    "title": "Collaboration Spaces",
+    "description": "As a team member, I want collaboration spaces so that teams can work together effectively",
+    "acceptance_criteria": [
+      "Space includes shared board and chat",
+      "All team members have access",
+      "Spaces can be archived",
+      "Activity is tracked per space"
+    ],
+    "epic/module": "Team Collaboration",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-097",
+    "title": "Version Control for Documents",
+    "description": "As a user, I want version control so that document changes are tracked",
+    "acceptance_criteria": [
+      "Each save creates a new version",
+      "User can view version history",
+      "User can restore previous versions",
+      "Versions are timestamped with author"
+    ],
+    "epic/module": "Document Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-098",
+    "title": "Brainstorming Board",
+    "description": "As a team member, I want a brainstorming board so that we can ideate together",
+    "acceptance_criteria": [
+      "Board supports sticky notes and drawing",
+      "Multiple users can collaborate in real-time",
+      "Board can be saved and exported",
+      "Ideas can be converted to tasks"
+    ],
+    "epic/module": "Team Collaboration",
+    "priority": "Low"
+  },
+  {
+    "id": "US-099",
+    "title": "Goal Setting and Tracking",
+    "description": "As a manager, I want to set goals so that the team has clear objectives",
+    "acceptance_criteria": [
+      "Goals can be defined with targets",
+      "Progress is tracked automatically",
+      "Goals are visible on dashboard",
+      "Achievements are celebrated"
+    ],
+    "epic/module": "Performance Management",
+    "priority": "Medium"
+  },
+  {
+    "id": "US-100",
+    "title": "Performance Reviews",
+    "description": "As a manager, I want to conduct performance reviews so that team members receive feedback",
+    "acceptance_criteria": [
+      "Review form includes multiple criteria",
+      "Manager can provide ratings and comments",
+      "Reviews are saved confidentially",
+      "Employees can view their reviews"
+    ],
+    "epic/module": "Performance Management",
+    "priority": "Low"
+  }
+]
