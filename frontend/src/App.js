@@ -5,7 +5,7 @@ import './App.css';
 const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
 
 function App() {
-  const [activeTab, setActiveTab] = useState('search'); // 'search' or 'ingest'
+  const [activeTab, setActiveTab] = useState('search'); // 'search', 'analysis', or 'ingest'
   
   const [formData, setFormData] = useState({
     summary: '',
@@ -42,6 +42,11 @@ function App() {
   const [error, setError] = useState(null);
   const [ingestSuccess, setIngestSuccess] = useState(null);
   const [healthStatus, setHealthStatus] = useState(null);
+  
+  // Quality analysis state
+  const [qualityAnalysis, setQualityAnalysis] = useState(null);
+  const [analyzingQuality, setAnalyzingQuality] = useState(false);
+  const [selectedStoryForAnalysis, setSelectedStoryForAnalysis] = useState(null);
 
   // Check health status on mount
   React.useEffect(() => {
@@ -137,6 +142,9 @@ function App() {
     });
     setResults(null);
     setError(null);
+    setQualityAnalysis(null);
+    setSelectedStoryForAnalysis(null);
+    setIngestSuccess(null);
   };
 
   const handleIngestSubmit = async (e) => {
@@ -199,6 +207,79 @@ function App() {
     }
   };
 
+  const handleAnalyzeQuality = async (story) => {
+    setAnalyzingQuality(true);
+    setError(null);
+    setQualityAnalysis(null);
+    setSelectedStoryForAnalysis(story);
+
+    try {
+      const payload = {
+        user_story: {
+          summary: story.summary,
+          text: story.text,
+          acceptanceCriteria: story.acceptanceCriteria,
+          projectName: story.projectName || '',
+          priority: story.priority || 'P1'
+        }
+      };
+
+      const response = await axios.post(`${API_URL}/api/analyze-quality`, payload);
+      setQualityAnalysis(response.data);
+      setActiveTab('analysis'); // Switch to analysis tab
+    } catch (err) {
+      const errorDetail = err.response?.data?.detail;
+      if (Array.isArray(errorDetail)) {
+        // Pydantic validation errors
+        const errorMessages = errorDetail.map(e => `${e.loc.join('.')}: ${e.msg}`).join(', ');
+        setError(errorMessages);
+      } else {
+        setError(errorDetail || err.message || 'An error occurred during quality analysis');
+      }
+      console.error('Quality analysis error:', err);
+    } finally {
+      setAnalyzingQuality(false);
+    }
+  };
+
+  const handleIngestRefinedStory = async () => {
+    if (!qualityAnalysis || !qualityAnalysis.refined_story) return;
+
+    setLoading(true);
+    setError(null);
+    setIngestSuccess(null);
+
+    try {
+      const refined = qualityAnalysis.refined_story;
+      const stories = [{
+        summary: refined.refined_summary,
+        text: refined.refined_text,
+        acceptanceCriteria: refined.refined_acceptance_criteria,
+        projectName: selectedStoryForAnalysis?.projectName || '',
+        priority: selectedStoryForAnalysis?.priority || 'P1',
+        storyId: `refined-${Date.now()}`
+      }];
+
+      const response = await axios.post(`${API_URL}/api/ingest`, stories);
+      setIngestSuccess(`Successfully ingested refined story! Total ingested: ${response.data.stories_ingested}`);
+      
+      // Refresh health status
+      checkHealth();
+    } catch (err) {
+      const errorDetail = err.response?.data?.detail;
+      if (Array.isArray(errorDetail)) {
+        // Pydantic validation errors
+        const errorMessages = errorDetail.map(e => `${e.loc.join('.')}: ${e.msg}`).join(', ');
+        setError(errorMessages);
+      } else {
+        setError(errorDetail || err.message || 'An error occurred during ingestion');
+      }
+      console.error('Refined story ingestion error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="App">
       <header className="App-header">
@@ -217,6 +298,12 @@ function App() {
           onClick={() => setActiveTab('search')}
         >
           🔍 Search Stories
+        </button>
+        <button 
+          className={`tab ${activeTab === 'analysis' ? 'active' : ''}`}
+          onClick={() => setActiveTab('analysis')}
+        >
+          📈 User Story Analysed
         </button>
         <button 
           className={`tab ${activeTab === 'ingest' ? 'active' : ''}`}
@@ -339,6 +426,20 @@ function App() {
               <button type="submit" disabled={loading} className="btn-primary">
                 {loading ? 'Searching...' : 'Find Similar Stories'}
               </button>
+              <button 
+                type="button" 
+                onClick={() => handleAnalyzeQuality({
+                  summary: formData.summary,
+                  text: formData.text,
+                  acceptanceCriteria: formData.acceptanceCriteria,
+                  projectName: formData.projectName,
+                  priority: formData.priority
+                })}
+                disabled={analyzingQuality || !formData.summary}
+                className="btn-analyze"
+              >
+                {analyzingQuality ? '🔍 Analyzing...' : '🎯 Analyze Story Quality'}
+              </button>
               <button type="button" onClick={clearForm} className="btn-secondary">
                 Clear
               </button>
@@ -406,7 +507,217 @@ function App() {
             </div>
           </div>
         )}
-          </>
+        </>
+      )}
+
+        {activeTab === 'analysis' && (
+          <div className="quality-section">
+            {qualityAnalysis ? (
+              <>
+                <h2>📈 Story Quality Analysis</h2>
+                
+                <div className="overall-score-card">
+                  <h3>Overall Quality Score</h3>
+                  <div className="score-circle">
+                    <div className={`score-number ${
+                      qualityAnalysis.analysis.overall_score >= 70 ? 'good' : 
+                      qualityAnalysis.analysis.overall_score >= 50 ? 'medium' : 'low'
+                    }`}>
+                      {qualityAnalysis.analysis.overall_score.toFixed(1)}
+                    </div>
+                    <div className="score-label">out of 100</div>
+                  </div>
+                </div>
+
+                <div className="quality-metrics">
+                  <div className="metric-card">
+                    <h4>📝 Title Quality</h4>
+                    <div className="progress-bar">
+                      <div 
+                        className="progress-fill"
+                        style={{width: `${qualityAnalysis.analysis.title_quality.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="score-text">{qualityAnalysis.analysis.title_quality.score.toFixed(0)}/100</p>
+                    <p className="feedback">{qualityAnalysis.analysis.title_quality.feedback}</p>
+                    {qualityAnalysis.analysis.title_quality.suggestions.length > 0 && (
+                      <ul className="suggestions">
+                        {qualityAnalysis.analysis.title_quality.suggestions.map((s, i) => (
+                          <li key={i}>{s}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="metric-card">
+                    <h4>📋 Description Quality</h4>
+                    <div className="progress-bar">
+                      <div 
+                        className="progress-fill"
+                        style={{width: `${qualityAnalysis.analysis.description_quality.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="score-text">{qualityAnalysis.analysis.description_quality.score.toFixed(0)}/100</p>
+                    <p className="feedback">{qualityAnalysis.analysis.description_quality.feedback}</p>
+                    {qualityAnalysis.analysis.description_quality.suggestions.length > 0 && (
+                      <ul className="suggestions">
+                        {qualityAnalysis.analysis.description_quality.suggestions.map((s, i) => (
+                          <li key={i}>{s}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="metric-card">
+                    <h4>✅ Acceptance Criteria Quality</h4>
+                    <div className="progress-bar">
+                      <div 
+                        className="progress-fill"
+                        style={{width: `${qualityAnalysis.analysis.acceptance_criteria_quality.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="score-text">{qualityAnalysis.analysis.acceptance_criteria_quality.score.toFixed(0)}/100</p>
+                    <p className="feedback">{qualityAnalysis.analysis.acceptance_criteria_quality.feedback}</p>
+                    {qualityAnalysis.analysis.acceptance_criteria_quality.suggestions.length > 0 && (
+                      <ul className="suggestions">
+                        {qualityAnalysis.analysis.acceptance_criteria_quality.suggestions.map((s, i) => (
+                          <li key={i}>{s}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="metric-card">
+                    <h4>💎 Clarity</h4>
+                    <div className="progress-bar">
+                      <div 
+                        className="progress-fill"
+                        style={{width: `${qualityAnalysis.analysis.clarity_score.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="score-text">{qualityAnalysis.analysis.clarity_score.score.toFixed(0)}/100</p>
+                    <p className="feedback">{qualityAnalysis.analysis.clarity_score.feedback}</p>
+                  </div>
+
+                  <div className="metric-card">
+                    <h4>🎯 Completeness</h4>
+                    <div className="progress-bar">
+                      <div 
+                        className="progress-fill"
+                        style={{width: `${qualityAnalysis.analysis.completeness_score.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="score-text">{qualityAnalysis.analysis.completeness_score.score.toFixed(0)}/100</p>
+                    <p className="feedback">{qualityAnalysis.analysis.completeness_score.feedback}</p>
+                  </div>
+                </div>
+
+                <div className="strengths-weaknesses">
+                  <div className="strengths-card">
+                    <h4>💪 Strengths</h4>
+                    {qualityAnalysis.analysis.strengths.length > 0 ? (
+                      <ul>
+                        {qualityAnalysis.analysis.strengths.map((s, i) => (
+                          <li key={i}>{s}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="empty">No specific strengths identified</p>
+                    )}
+                  </div>
+
+                  <div className="weaknesses-card">
+                    <h4>⚠️ Areas for Improvement</h4>
+                    {qualityAnalysis.analysis.weaknesses.length > 0 ? (
+                      <ul>
+                        {qualityAnalysis.analysis.weaknesses.map((w, i) => (
+                          <li key={i}>{w}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="empty">No specific weaknesses identified</p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Refined Story Section */}
+                <div className="refined-section">
+                  <h2>✨ Refined Story</h2>
+                  <p className="refinement-notes">{qualityAnalysis.refined_story.refinement_notes}</p>
+                  
+                  {qualityAnalysis.refined_story.improvements_made.length > 0 && (
+                    <div className="improvements">
+                      <h4>🔧 Improvements Applied:</h4>
+                      <ul>
+                        {qualityAnalysis.refined_story.improvements_made.map((imp, i) => (
+                          <li key={i}>{imp}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="comparison-view">
+                    <div className="comparison-column">
+                      <h4>Original</h4>
+                      <div className="comparison-content">
+                        <div className="field">
+                          <strong>Title:</strong>
+                          <p>{qualityAnalysis.refined_story.original_summary}</p>
+                        </div>
+                        <div className="field">
+                          <strong>Description:</strong>
+                          <p>{qualityAnalysis.refined_story.original_text || '(None)'}</p>
+                        </div>
+                        <div className="field">
+                          <strong>Acceptance Criteria:</strong>
+                          <pre>{qualityAnalysis.refined_story.original_acceptance_criteria || '(None)'}</pre>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="comparison-column refined">
+                      <h4>Refined ✨</h4>
+                      <div className="comparison-content">
+                        <div className="field">
+                          <strong>Title:</strong>
+                          <p>{qualityAnalysis.refined_story.refined_summary}</p>
+                        </div>
+                        <div className="field">
+                          <strong>Description:</strong>
+                          <p>{qualityAnalysis.refined_story.refined_text}</p>
+                        </div>
+                        <div className="field">
+                          <strong>Acceptance Criteria:</strong>
+                          <pre>{qualityAnalysis.refined_story.refined_acceptance_criteria}</pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="refined-actions">
+                    <button 
+                      onClick={handleIngestRefinedStory}
+                      disabled={loading}
+                      className="btn-ingest-refined"
+                    >
+                      {loading ? '⬆️ Ingesting...' : '⬆️ Ingest Refined Story to Database'}
+                    </button>
+                  </div>
+
+                  {ingestSuccess && (
+                    <div className="success-message">
+                      <strong>✅ Success:</strong> {ingestSuccess}
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="empty-state">
+                <h3>No Analysis Available</h3>
+                <p>Go to the "Search Stories" tab, enter a user story, and click "Analyze Story Quality" to see the analysis here.</p>
+              </div>
+            )}
+          </div>
         )}
 
         {activeTab === 'ingest' && (

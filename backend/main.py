@@ -11,10 +11,13 @@ from models import (
     UserStoryInput,
     RetrievalRequest,
     RetrievalResponse,
-    IngestionResponse
+    IngestionResponse,
+    QualityAnalysisRequest,
+    QualityAnalysisResponse
 )
 from retrieval import retrieval_service
 from ingestion import ingestion_service
+from quality import quality_service
 
 # Configure logging
 logging.basicConfig(
@@ -237,6 +240,34 @@ async def clear_collection():
     except Exception as e:
         logger.error(f"Error clearing collection: {e}")
         raise HTTPException(status_code=500, detail=f"Clear error: {str(e)}")
+
+
+@app.post("/api/analyze-quality", response_model=QualityAnalysisResponse)
+async def analyze_story_quality(request: QualityAnalysisRequest):
+    """
+    Analyze the quality of a user story and provide a refined version.
+    
+    Evaluates:
+    - Title/Summary quality
+    - Description quality
+    - Acceptance criteria quality
+    - Overall clarity
+    - Completeness
+    
+    Returns quality scores, strengths, weaknesses, and a refined story.
+    """
+    try:
+        logger.info(f"Quality analysis request for story: {request.user_story.summary}")
+        
+        # Perform quality analysis
+        analysis_response = quality_service.analyze_story(request.user_story)
+        
+        logger.info(f"Quality analysis complete. Overall score: {analysis_response.analysis.overall_score}/100")
+        return analysis_response
+        
+    except Exception as e:
+        logger.error(f"Error in quality analysis: {e}")
+        raise HTTPException(status_code=500, detail=f"Quality analysis error: {str(e)}")
 
 
 if __name__ == "__main__":

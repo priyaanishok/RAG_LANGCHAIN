@@ -121,3 +121,50 @@ class IngestionResponse(BaseModel):
                 "stories_ingested": 100
             }
         }
+
+
+class QualityScore(BaseModel):
+    """Quality score for a specific aspect."""
+    
+    score: float = Field(..., description="Score from 0-100")
+    feedback: str = Field(..., description="Feedback on this aspect")
+    suggestions: List[str] = Field(default_factory=list, description="Improvement suggestions")
+
+
+class StoryQualityAnalysis(BaseModel):
+    """Analysis of user story quality."""
+    
+    overall_score: float = Field(..., description="Overall quality score (0-100)")
+    title_quality: QualityScore
+    description_quality: QualityScore
+    acceptance_criteria_quality: QualityScore
+    clarity_score: QualityScore
+    completeness_score: QualityScore
+    strengths: List[str] = Field(default_factory=list, description="Story strengths")
+    weaknesses: List[str] = Field(default_factory=list, description="Areas for improvement")
+
+
+class RefinedStory(BaseModel):
+    """Refined version of user story."""
+    
+    original_summary: str
+    refined_summary: str
+    original_text: Optional[str]
+    refined_text: str
+    original_acceptance_criteria: Optional[str]
+    refined_acceptance_criteria: str
+    improvements_made: List[str] = Field(default_factory=list, description="List of improvements")
+    refinement_notes: str = Field(..., description="Explanation of refinements")
+
+
+class QualityAnalysisRequest(BaseModel):
+    """Request for quality analysis and refinement."""
+    
+    user_story: UserStoryInput
+
+
+class QualityAnalysisResponse(BaseModel):
+    """Response with quality analysis and refinement."""
+    
+    analysis: StoryQualityAnalysis
+    refined_story: RefinedStory

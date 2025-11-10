@@ -11,6 +11,24 @@ A full-stack application for finding relevant user stories using hybrid search (
 - **Semantic Understanding**: Uses Mistral AI embeddings for deep semantic matching
 - **Keyword Matching**: BM25 algorithm for exact keyword matches
 
+### Story Quality Analysis
+- **Comprehensive Scoring**: Analyze story quality across 5 dimensions
+  - Title Quality (clarity, conciseness, action words)
+  - Description Quality (format, user story template, business value)
+  - Acceptance Criteria Quality (testability, specificity, completeness)
+  - Clarity Score (unambiguous language, precise terms)
+  - Completeness Score (all required fields present)
+- **Overall Quality Score**: Weighted average of all dimensions (0-100)
+- **Strengths & Weaknesses**: Automatic identification of good practices and areas for improvement
+- **Actionable Suggestions**: Specific recommendations for each quality dimension
+
+### Story Refinement
+- **Automatic Enhancement**: AI-powered story improvements
+- **Side-by-Side Comparison**: View original vs refined versions
+- **Improvements Tracking**: See exactly what was changed and why
+- **Format Standardization**: Apply user story templates automatically
+- **Database Ingestion**: Save refined stories directly to MongoDB
+
 ### Story Ingestion
 - **Single Story Upload**: Add individual user stories with detailed fields
 - **Bulk JSON Upload**: Ingest multiple stories at once via JSON array
@@ -206,6 +224,41 @@ Create a vector search index in MongoDB Atlas:
 
 4. Click **Ingest Stories**
 
+### Analyzing Story Quality
+
+After performing a search, you can analyze the quality of any found story:
+
+1. **Locate a Story**: Find a story in your search results
+2. **Click "Analyze Story Quality"**: Each result card has an analysis button
+3. **View Quality Scores**: See scores for each quality dimension:
+   - **Overall Score**: Weighted average (0-100)
+   - **Title Quality**: Clarity, conciseness, action words (0-100)
+   - **Description Quality**: Format adherence, business value (0-100)
+   - **Acceptance Criteria**: Testability, specificity (0-100)
+   - **Clarity**: Unambiguous language (0-100)
+   - **Completeness**: All required fields present (0-100)
+
+4. **Review Feedback**: Each score includes specific feedback and suggestions
+5. **See Strengths & Weaknesses**: Review automatically identified areas
+6. **Compare Original vs Refined**: View side-by-side comparison of the story
+
+### Using Refined Stories
+
+After quality analysis, you can use the refined version:
+
+1. **Review Improvements**: See the list of applied improvements
+2. **Compare Changes**: Check original vs refined in side-by-side view:
+   - Title improvements (capitalization, clarity, action words)
+   - Description enhancements (user story format, business value)
+   - Acceptance criteria formatting (Given-When-Then structure)
+3. **Ingest Refined Story**: Click "Ingest Refined Story to Database" to save it
+4. **Verify Success**: Success message confirms the story was added to MongoDB
+
+**Quality Score Interpretation:**
+- **70-100**: Good quality, minor improvements suggested
+- **50-69**: Moderate quality, several improvements recommended
+- **0-49**: Needs significant improvement
+
 ### Required vs Optional Fields
 
 **Required:**
@@ -233,6 +286,7 @@ RAG_LANGCHAIN/
 │   ├── embeddings.py        # Embedding generation
 │   ├── retrieval.py         # Hybrid search logic
 │   ├── ingestion.py         # Story ingestion
+│   ├── quality.py           # Quality analysis & refinement
 │   ├── utils.py             # Utility functions
 │   ├── check_db.py          # Database verification script
 │   ├── requirements.txt     # Python dependencies
@@ -287,6 +341,75 @@ Content-Type: application/json
     ...
   }
 ]
+```
+
+### Analyze Story Quality
+```bash
+POST /api/analyze-quality
+Content-Type: application/json
+
+{
+  "story": {
+    "summary": "User story title",
+    "text": "As a user, I want...",
+    "acceptanceCriteria": "Given... When... Then...",
+    "projectName": "Project Name",
+    "priority": "P1"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "analysis": {
+    "overall_score": 72.5,
+    "title_quality": {
+      "score": 80,
+      "feedback": "Good length; Contains clear action word",
+      "suggestions": []
+    },
+    "description_quality": {
+      "score": 90,
+      "feedback": "Appropriate length; Follows user story format; Includes user benefit",
+      "suggestions": []
+    },
+    "acceptance_criteria_quality": {
+      "score": 75,
+      "feedback": "Has 3 criteria; Uses testable language; Sufficiently detailed",
+      "suggestions": ["Include measurable criteria with specific values"]
+    },
+    "clarity_score": {
+      "score": 85,
+      "feedback": "Clear and unambiguous; Has descriptive text"
+    },
+    "completeness_score": {
+      "score": 100,
+      "feedback": "Has title; Has description; Has acceptance criteria; Has project context; Has priority"
+    },
+    "strengths": [
+      "Well-written title",
+      "Clear and comprehensive description",
+      "Well-defined acceptance criteria"
+    ],
+    "weaknesses": []
+  },
+  "refined_story": {
+    "original_summary": "patient registration",
+    "refined_summary": "Patient Registration",
+    "original_text": "register new patients",
+    "refined_text": "As a user, I want to register new patients, so that the desired outcome can be achieved",
+    "original_acceptance_criteria": "name and contact",
+    "refined_acceptance_criteria": "Given the user is on the patient registration page\nWhen the user performs the required action\nThen the system should respond appropriately\nAnd the result should be visible to the user",
+    "improvements_made": [
+      "Improved title capitalization and clarity",
+      "Applied user story template format",
+      "Added business value statement",
+      "Added template acceptance criteria with Given-When-Then format"
+    ],
+    "refinement_notes": "Moderate improvements suggested for better clarity. Applied 4 improvement(s)."
+  }
+}
 ```
 
 ### Clear Database
